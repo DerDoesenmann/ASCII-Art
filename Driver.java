@@ -3,14 +3,6 @@ import java.io.IOException;
 import org.jline.jansi.AnsiConsole;
 // & "C:\Program Files\Java\jdk-25\bin\java.exe" --enable-native-access=ALL-UNNAMED -cp ".;lib\jansi-4.7.1.jar" Test
 
-enum ColorType{
-    NONE, SINGLE, MIXED
-}
-
-enum ProcessingDriver{
-    JANSI, RAW
-}
-
 public class Driver {
     public static void main(String[] args) {
         if(args.length == 0){
@@ -39,13 +31,13 @@ public class Driver {
             try{
                 System.out.println("Processing mode: JANSI");
                 AnsiConsole.systemInstall();
-                asciiImage.printAsciiMatrixColor();
+                asciiImage.printAsciiMatrixColor(driver);
             } finally {
                 AnsiConsole.systemUninstall();
             }
         } else if (driver == ProcessingDriver.RAW){
             System.out.println("Processing mode: RAW");
-            asciiImage.printAsciiMatrixColor();
+            asciiImage.printAsciiMatrixColor(driver);
         }
     }
 

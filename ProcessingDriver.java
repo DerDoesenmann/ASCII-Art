@@ -1,0 +1,3 @@
+enum ProcessingDriver{
+    JANSI, RAW
+}

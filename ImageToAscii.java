@@ -3,7 +3,6 @@ import java.awt.Color;
 public class ImageToAscii {
 
     // `^\”,:;Il!i~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$
-    
     private ImageProcessor processor;
     private static final String ASCIICHARS = "`^\",:;Il!i~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
 
@@ -28,15 +27,34 @@ public class ImageToAscii {
 
     
     //Print ASCII Art in Color
-    public void printAsciiMatrixColor(){
+    public void printAsciiMatrixColor(ProcessingDriver driver){
         char[][] pxs = setAsciiMatrix(processor.getBrightnessMatrix());
 
         //loop through each ascii char in matrix
         for(int i=0; i<pxs.length; i++){
             for(int j=0; j<pxs[0].length; j++){
                 for(int k=0; k<3;k++){
-                    //Driver.printC(ANSIColor.getColor(Color.GREEN) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using driver method without jansi lib
-                    System.out.print(ANSIColor.getColor(Color.GREEN) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using jansi lib
+
+                    switch(driver){
+                        case JANSI:
+                            System.out.print(ANSIColor.getColor(Color.GREEN) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using jansi lib
+                            break;
+                        case RAW:
+                            Driver.printC(ANSIColor.getColor(Color.GREEN) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using driver method without jansi lib
+                            break;
+                        default:
+                            System.out.println("Unknown driver parameter by using color mode: " + driver);
+                            break;
+                    }
+                    /* 
+                    if(driver == ProcessingDriver.JANSI){
+                        System.out.print(ANSIColor.getColor(Color.GREEN) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using jansi lib
+                    } else if(driver == ProcessingDriver.RAW){
+                        Driver.printC(ANSIColor.getColor(Color.GREEN) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using driver method without jansi lib
+                    } else {
+                        System.out.println("Unknown driver parameter by using color mode: " + driver);
+                    }*/
+                    
                 }
             }
             System.out.println(); //next line
