@@ -1,9 +1,0 @@
-E:\DevEnv\ASCII-Art-main\ASCII-Art-main\src\core\ANSIColor.java
-E:\DevEnv\ASCII-Art-main\ASCII-Art-main\src\core\ColorType.java
-E:\DevEnv\ASCII-Art-main\ASCII-Art-main\src\core\Driver.java
-E:\DevEnv\ASCII-Art-main\ASCII-Art-main\src\core\ImageProcessor.java
-E:\DevEnv\ASCII-Art-main\ASCII-Art-main\src\core\ImageToAscii.java
-E:\DevEnv\ASCII-Art-main\ASCII-Art-main\src\core\Image_Type.java
-E:\DevEnv\ASCII-Art-main\ASCII-Art-main\src\core\PixelValues.java
-E:\DevEnv\ASCII-Art-main\ASCII-Art-main\src\core\ProcessingDriver.java
-E:\DevEnv\ASCII-Art-main\ASCII-Art-main\src\core\Test.java
