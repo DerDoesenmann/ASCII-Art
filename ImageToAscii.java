@@ -35,8 +35,8 @@ public class ImageToAscii {
         for(int i=0; i<pxs.length; i++){
             for(int j=0; j<pxs[0].length; j++){
                 for(int k=0; k<3;k++){
-                    //Driver.println(AsciiColor.getColor(Color.GREEN) + pxs[i][j] + AsciiColor.ANSI_RESET); //print ascii letter
-                    System.out.print(AsciiColor.getColor(Color.GREEN) + pxs[i][j] + AsciiColor.ANSI_RESET);
+                    //Driver.printC(ANSIColor.getColor(Color.GREEN) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using driver method without jansi lib
+                    System.out.print(ANSIColor.getColor(Color.GREEN) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using jansi lib
                 }
             }
             System.out.println(); //next line
