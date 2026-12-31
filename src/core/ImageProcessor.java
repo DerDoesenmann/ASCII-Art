@@ -97,8 +97,8 @@ public class ImageProcessor{
 
     public static ColorValues[][] setColorMatrix(int[][] pxs){
         int r,g,b;
-        Color pxColor;
-        ColorValues[][] color = new int[pxs.length][pxs[0].length];
+        ColorValues pxColor;
+        ColorValues[][] color = new ColorValues[pxs.length][pxs[0].length];
 
         for(int i=0; i<pxs.length; i++){
             for(int j=0; j<pxs[0].length; j++){
@@ -123,7 +123,7 @@ public class ImageProcessor{
 
     public static ColorValues findClosestColor(int r, int g, int b){
         float min_distance = Float.POSITIVE_INFINITY;
-        Color closestColor = null;
+        ColorValues closestColor = null;
 
         for(ColorValues v : ColorValues.values()){
             //
@@ -143,7 +143,7 @@ public class ImageProcessor{
             int db = bV - b;
 
             // Euclidean distance between both RGB colors
-            float distance = (dr * dr + dg * dg + db * db)
+            float distance = (dr * dr + dg * dg + db * db);
 
             if(distance < min_distance){
                 min_distance = distance;

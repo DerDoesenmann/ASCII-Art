@@ -20,5 +20,5 @@ if errorlevel 1 (
 )
 
 echo Starting...
-java --enable-native-access=ALL-UNNAMED -cp "bin;lib\jansi-4.7.1.jar" core.Driver "img\mars.jpg" raw
+java --enable-native-access=ALL-UNNAMED -cp "bin;lib\jansi-4.7.1.jar" core.Driver "img\makko.jpg" jansi mixed
 pause
