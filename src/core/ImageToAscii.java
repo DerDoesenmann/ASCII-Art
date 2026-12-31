@@ -69,7 +69,7 @@ public class ImageToAscii {
         }
     }
 
-    //Print ASCII Art in Color
+    //Print ASCII Art with mixed colors
     public void printAsciiMatrixFullColored(ProcessingDriver driver){
         char[][] pxs = setAsciiMatrix(processor.getBrightnessMatrix());
         ColorValues[][] pxColors = processor.getColorMatrix();
@@ -82,19 +82,21 @@ public class ImageToAscii {
             for(int j=0; j<pxs[0].length; j++){
                 for(int k=0; k<3;k++){
 
+                    ColorValues c = pxColors[i][j];
+
                     switch(driver){
                         case JANSI:
-                            System.out.print(ANSIColor.getColor(Color.pxColor[i][j]) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using jansi lib
+                            System.out.print(ANSIColor.getColor(c) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using jansi lib
                             break;
                         case RAW:
-                            line.append(ANSIColor.getColor(Color.pxColor[i][j])).append(pxs[i][j]).append(ANSIColor.ANSI_RESET);
+                            line.append(ANSIColor.getColor(c)).append(pxs[i][j]).append(ANSIColor.ANSI_RESET);
                             //Driver.printC(ANSIColor.getColor(Color.GREEN) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using driver method without jansi lib
                             break;
                         default:
                             System.out.println("Unknown driver parameter by using color mode: " + driver);
                             break;
                     }
-                    /* 
+                    /*
                     if(driver == ProcessingDriver.JANSI){
                         System.out.print(ANSIColor.getColor(Color.GREEN) + pxs[i][j] + ANSIColor.ANSI_RESET); //print ascii letter using jansi lib
                     } else if(driver == ProcessingDriver.RAW){

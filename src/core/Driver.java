@@ -13,8 +13,9 @@ public class Driver {
         }
 
         ImageToAscii asciiImage = new ImageToAscii(args[0]);
-        String pColor = (args.length > 1) ? args[1] : null;
+        //ColorType colorMode = (args.length > 2) ? args[2] : ColorType.NONE;
         ProcessingDriver driver;
+        ColorType colorMode;
 
         if(args.length < 2){
             asciiImage.printAsciiMatrix();
@@ -29,11 +30,33 @@ public class Driver {
             return;
         }
 
+        if(args.length > 2){
+            try{
+                colorMode = ColorType.valueOf(args[2].toUpperCase());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Unknow color mode: " + args[2]);
+                return;
+            }
+        } else {
+            colorMode = ColorType.NONE;
+        }
+
         if(driver == ProcessingDriver.JANSI){
             try{
                 System.out.println("Processing mode: JANSI");
+                System.out.println("Color mode: " + colorMode);
+
                 AnsiConsole.systemInstall();
-                asciiImage.printAsciiMatrixColor(driver);
+
+                if(colorMode == ColorType.SINGLE){
+                    asciiImage.printAsciiMatrixColor(driver);
+                } else if(colorMode == ColorType.MIXED){
+                    asciiImage.printAsciiMatrixFullColored(driver);
+                } else if(colorMode == ColorType.NONE){
+                    asciiImage.printAsciiMatrix();
+                } else {
+                    System.out.println("Error occured while trying to print in color-mode");
+                }
             } finally {
                 AnsiConsole.systemUninstall();
             }

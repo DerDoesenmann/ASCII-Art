@@ -7,7 +7,7 @@ public enum ColorValues {
     GREEN(0, 255, 0),
     YELLOW(255, 255, 0), 
     BLUE(0, 0, 255),
-    PURPLE(128, 0, 128),
+    MAGENTA(128, 0, 128),
     CYAN(0, 255, 255),
     WHITE(255, 255, 255);
 

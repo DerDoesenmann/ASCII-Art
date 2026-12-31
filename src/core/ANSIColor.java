@@ -36,4 +36,27 @@ public class ANSIColor {
             return ANSI_RESET;
         }
     }
+
+    public static String getColor(ColorValues color){
+        if(color == ColorValues.BLACK){
+            return ANSI_BLACK;
+        } else if(color == ColorValues.RED){
+            return ANSI_RED;
+        } else if(color == ColorValues.GREEN){
+            return ANSI_GREEN;
+        } else if(color == ColorValues.YELLOW){
+            return ANSI_YELLOW;
+        } else if(color == ColorValues.BLUE){
+            return ANSI_BLUE;
+        } else if(color == ColorValues.MAGENTA){
+            return ANSI_PURPLE;
+        } else if(color == ColorValues.CYAN){
+            return ANSI_CYAN;
+        } else if(color == ColorValues.WHITE){
+            return ANSI_WHITE;
+        } else {
+            return ANSI_RESET;
+        }
+    }
+    
 }
